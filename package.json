@@ -42,7 +42,7 @@
         "minim"
     ],
     "author": "Herton Fontineli",
-    "license": "MPL-2.0",
+    "license": "MIT",
     "homepage": "https://sscss.herton.work/",
     "bugs": {
         "url": "https://github.com/hertonwork/sscss/issues"

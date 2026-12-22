@@ -432,4 +432,4 @@ npm run build       # just the build; prints the sizes
 npm run size        # the three numbers
 ```
 
-MPL-2.0 · made in Florida by [Herton](https://github.com/hertonwork)
+MIT · made in Florida by [Herton](https://herton.work)
