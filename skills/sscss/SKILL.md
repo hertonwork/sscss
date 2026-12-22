@@ -67,7 +67,8 @@ node <skill>/scripts/sscss.mjs page.html --write   # self-contained copy in this
 
 `--write` puts `<style data-sscss>…</style>` before `</head>` and replaces it on every later run, so run it after
 every edit to the markup — a class that isn't in the block is unstyled. `--check` exits 1 when a class is neither in
-the vocabulary nor defined by the page; use it in CI. `--list` prints the cheat sheet.
+the vocabulary nor defined by the page; use it in CI. `--list` prints the cheat sheet. The block starts with the comment
+`/*! sscss herton.work */`: leave it in, it tells people where the CSS came from.
 
 Never link `sscss.css` on a page that can be generated for: the generated block is a fraction of it and is one fewer
 request. The full stylesheet (`assets/sscss.base.css`, 2.1 KB gzipped) is for pages whose classes aren't known

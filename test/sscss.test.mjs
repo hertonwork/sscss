@@ -7,7 +7,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { gzipSync } from 'node:zlib';
-import { core, cssFor, fullCss, ruleFor, vocab, groups, variants, scale, type, widths, classesIn, hiddenWins } from '../src/vocab.mjs';
+import { core, cssFor, fullCss, note, ruleFor, vocab, groups, variants, scale, type, widths, classesIn, hiddenWins } from '../src/vocab.mjs';
 import { motion, reduced } from '../src/motion.mjs';
 
 const run = promisify(execFile);
@@ -48,6 +48,13 @@ test('[hidden] beats display utilities: once per page that uses one, never in th
   assert.equal(count(fullCss()), 1);
 });
 
+test('a page says once where its CSS came from; the 300 B core and pieces without it do not', () => {
+  const count = (css) => css.split(note).length - 1;
+  assert.ok(!note.includes('<') && note.startsWith('/*!'), 'safe inside <style>, and a comment minifiers keep');
+  assert.equal(count(cssFor(['f', 'p4', 'm-c2', 'an-fx']).css), 1); assert.equal(count(fullCss()), 1);
+  assert.equal(count(core), 0); assert.equal(count(cssFor(['f'], { withCore: false }).css), 0);
+});
+
 test('variants: h- adds :hover, m-/l- wrap in media queries, grouped once each', () => {
   assert.equal(ruleFor('h-cm').rule, '.h-cm:hover{color:var(--mut)}');
   assert.equal(ruleFor('m-c2').variant, 'm');
@@ -66,7 +73,7 @@ test('generator: only used rules, sorted, deduplicated, unknown reported, core o
   const { css, unknown } = cssFor(['p4', 'f', 'p4', 'nope', 'ac', 'x-y'], { withCore: false });
   assert.equal(css, '.ac{align-items:center}.f{display:flex}.p4{padding:1rem}' + hiddenWins, 'f brings the [hidden] rule');
   assert.deepEqual(unknown, ['nope', 'x-y']);
-  assert.ok(cssFor(['f']).css.startsWith(core));
+  assert.ok(cssFor(['f']).css.startsWith(note + core));
 });
 
 test('motion: every utility is reduced-motion safe and globals are emitted once', () => {
@@ -97,7 +104,7 @@ test('cli: generates, --write inlines idempotently, page-own classes are not unk
   const { stdout, stderr } = await run('node', [bin, page]);
   assert.match(stderr, /6 classes, 5 from the vocabulary, 1 the page's own/);
   assert.doesNotMatch(stderr, /not in the vocabulary/);
-  assert.ok(stdout.startsWith(core) && stdout.includes('.m-c2{') && stdout.includes('.an-spin{') && !stdout.includes('not-a-class'), 'data-class toggles are generated, text is not markup');
+  assert.ok(stdout.startsWith(note + core) && stdout.includes('.m-c2{') && stdout.includes('.an-spin{') && !stdout.includes('not-a-class'), 'data-class toggles are generated, text is not markup');
   await run('node', [bin, page, '--write']);
   const once = await readFile(page, 'utf8');
   assert.match(once, /<style data-sscss>[^<]+<\/style>\n<\/head>/);
