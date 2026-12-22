@@ -19,13 +19,16 @@ Site: [sscss.herton.work](https://sscss.herton.work/) · npm: [`@labs_kai/sscss`
 
 ```sh
 npx @labs_kai/sscss page.html --write
-# page.html: 12 classes, 12 from the vocabulary → 611 B, 387 B gzipped
+# page.html: 16 classes, 16 from the vocabulary → 1095 B, 616 B gzipped
 #   inlined into page.html
 ```
 
 That is the whole workflow: write short classes, run one command, the page carries exactly the CSS it needs in
 `<style data-sscss>` and makes no stylesheet request. Run it again after every edit — it replaces its own block and
 nothing else.
+
+The block starts with one short comment, `/*! sscss herton.work */`, so people who read a page's source can find where
+its CSS came from. Please leave it in.
 
 ## Size matters
 
@@ -35,9 +38,9 @@ Measured the same way for everyone: latest source, same minifier, `gzip -9`, `br
 | | bytes | gzip | brotli |
 |---|---|---|---|
 | core (reset + tokens + dark mode) | 435 | 300 | 242 |
-| the site's page (79 utilities, generated) | 2,823 | 1,186 | 985 |
-| every utility | 6,219 | 2,119 | 1,751 |
-| every utility + responsive variants | 16,936 | 3,550 | 2,152 |
+| the site's page (79 utilities, generated) | 2,847 | 1,204 | 1,008 |
+| every utility | 6,243 | 2,137 | 1,767 |
+| every utility + responsive variants | 16,960 | 3,571 | 2,183 |
 <!-- /sizes -->
 
 The number that matters is the one for **your page**: the second row is the [site](https://sscss.herton.work/)
@@ -432,4 +435,4 @@ npm run build       # just the build; prints the sizes
 npm run size        # the three numbers
 ```
 
-MPL-2.0 · made in Florida by [Herton](https://github.com/hertonwork)
+MIT · made in Florida by [Herton](https://herton.work)
