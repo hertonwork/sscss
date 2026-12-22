@@ -1,0 +1,6 @@
+Set up sscss in this project: npx skills add hertonwork/sscss
+
+1. Read its SKILL.md and cheat sheet first, and tell me what the classes look like.
+2. Then ask me which page we are styling.
+3. Style it with sscss classes. What they don't cover goes in one plain style tag in the head.
+4. Run the command with --write, then with --check, and fix what it finds before you show me.

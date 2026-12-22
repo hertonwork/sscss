@@ -6,8 +6,8 @@
 Site: [sscss.herton.work](https://sscss.herton.work/) · npm: [`@labs_kai/sscss`](https://www.npmjs.com/package/@labs_kai/sscss) · pairs with [minim](https://github.com/hertonwork/minim) (reactivity in 1.2 KB)
 
 <p align="center">
-  <a href="https://sscss.herton.work/"><img src="docs/demo.gif" width="720" alt="The site: the flow-field hero, the class playground restyling a box as classes are typed, and the cheat sheet filtered live."></a>
-  <br><sub>The <a href="https://sscss.herton.work/">site</a> is built with sscss and runs on minim: one file, one request, 100/100/100/100 on PageSpeed.</sub>
+  <a href="https://sscss.herton.work/"><img src="docs/demo.gif" width="720" alt="The site: every class sscss has lies on a kitchen floor. A broom sweeps out the ones the page does not use, and the doormat shows how many bytes are left."></a>
+  <br><sub>The <a href="https://sscss.herton.work/">site</a>: take the broom, and what stays is its own stylesheet. One file, one request, 100 in every Lighthouse category.</sub>
 </p>
 
 ```html
@@ -38,28 +38,28 @@ Measured the same way for everyone: latest source, same minifier, `gzip -9`, `br
 | | bytes | gzip | brotli |
 |---|---|---|---|
 | core (reset + tokens + dark mode) | 435 | 300 | 242 |
-| the site's page (79 utilities, generated) | 2,847 | 1,204 | 1,008 |
+| the site's page (40 utilities, generated) | 1,773 | 868 | 703 |
 | every utility | 6,243 | 2,137 | 1,767 |
 | every utility + responsive variants | 16,960 | 3,571 | 2,183 |
 <!-- /sizes -->
 
 The number that matters is the one for **your page**: the second row is the [site](https://sscss.herton.work/)
-itself. That same page translated class-for-class to Tailwind v4 (also generated for that page only, with `dark:`
-variants to match the automatic dark mode) gets 3,813 B of CSS — and its markup is 11% bigger gzipped, because
-`items-center justify-between` is longer than `ac jb`. `scripts/tailwind-equivalent.mjs` reproduces it.
+itself. To compare like with like, [`docs/`](docs) has one card written twice, with a stylesheet generated for that card
+alone on both sides: 480 B of markup and 2,336 B of CSS with Tailwind 4.3.5, 220 B and 647 B with sscss (CSS after gzip,
+resets included, Dec 22, 2026). `scripts/tailwind-equivalent.mjs` reproduces it.
 
 | framework | every rule, gzip | note |
 |---|---|---|
 | **sscss core** | **300 B** | reset, tokens, dark mode |
 | lit | 406 B | 7 classes |
 | mu | 559 B | |
-| **sscss, the site's page** | **~1.1 KB** | 74 utilities, generated |
+| **sscss, the site's page** | **0.9 KB** | 40 utilities, generated |
 | wing | 1,556 B | |
 | skeleton | 1,613 B | |
 | **sscss, every utility** | **2.1 KB** | 208 utilities, motion included |
 | milligram | 2,177 B | |
 | basscss | 2,468 B | |
-| Tailwind v4, the same page | 3,813 B | generated for that page only |
+| Tailwind 4.3.5, one card | 2,336 B | generated for that card only; the same card in sscss gets 647 B |
 | tachyons | 13,110 B | |
 
 ## Why unreadable class names
@@ -142,15 +142,15 @@ Transform and opacity only, every one switched off under `prefers-reduced-motion
 
 `an-sea` is a hero decoration (0.5 KB gzipped): put the element first inside a `rel oh` parent and give the content
 that follows `rel`, so it paints above. It is generated for pages that use it and left out of the "every utility"
-stylesheets. The minim page uses it as the no-WebGL fallback under its shader ocean.
+stylesheets.
 
 Import only the map if you want to build on it: `import { motion } from '@labs_kai/sscss/motion'`.
 
 ## With minim
 
 sscss styles the page; [minim](https://github.com/hertonwork/minim) makes it react — both inlined, one request,
-both under the fold of a Lighthouse 100. The [site](https://sscss.herton.work/) is the example: the
-playground is `<input data-model="cls">` and `<div data-bind="class:cls">`, nothing else.
+both under the fold of a Lighthouse 100. The [minim site](https://minim.herton.work/) is the example: a table that seats
+guests, changes its cloth and lights its candles with no script of its own.
 
 ```html
 <head>

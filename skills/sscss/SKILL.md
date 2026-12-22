@@ -147,5 +147,6 @@ Build order: state JSON → markup with sscss classes and `data-*` bindings, ini
   `display:flex`, which outranks the browser's `[hidden]{display:none}`, so a hidden flex row stayed visible (an
   "update ready" banner showed on every visit). Utilities that set a visible display (`f fc gr bk ib`) now bring
   `[hidden]{display:none!important}` with them, once per page; the core doesn't grow.
-- **A playground that needs every class** can't be generated for: inline the full vocabulary in a second `<style>`,
-  minus what the page's generated block already carries (the site's build does this).
+- **A playground that needs any class** can't be generated for ahead of time. Run the generator in the page:
+  `cssFor([...classesIn(html)])` works in a browser and is 3 KB gzipped (the site does this). Or inline the full vocabulary
+  in a second `<style>`, minus what the page's generated block already carries.
