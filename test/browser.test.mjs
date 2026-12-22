@@ -1,6 +1,7 @@
-// Opens the built site in headless Chromium and uses it the way a visitor does.  npm run test:browser
-// Needs playwright with a Chromium (npx playwright install chromium). Run `npm run build` first.
-import { chromium } from 'playwright';
+// Opens the built site in a browser and uses it the way a visitor does.  npm run test:browser
+// Needs playwright (npx playwright install chromium). Run `npm run build` first.
+// BROWSER=firefox or BROWSER=webkit, Safari's engine, runs the same checks there.
+import * as playwright from 'playwright';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { gzipSync } from 'node:zlib';
@@ -19,7 +20,7 @@ const used = [...classesIn(html)].filter((c) => ruleFor(c)), close = (a, b) => M
 
 let failed = 0, n = 0;
 const check = (name, ok, extra = '') => { n++; console.log(`${ok ? 'ok' : 'FAIL'} ${n} - ${name}${extra ? ` (${extra})` : ''}`); if (!ok) failed++; };
-const browser = await chromium.launch();
+const browser = await playwright[process.env.BROWSER || 'chromium'].launch();
 const open = async (options) => {
   const page = await browser.newPage(options), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));

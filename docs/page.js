@@ -28,9 +28,10 @@ const put = ([x, y], t = tilt) => { head = [x, y]; broom.classList.remove('lean'
 const lean = () => { tilt = 0; broom.classList.add('lean'); broom.style.transform = ''; };                                  // back against the wall
 
 let weighing = false;
+const ends = { [scraps.length]: $('weight').textContent, [used.size]: $('weight').dataset.clean };   // as the rest of the page has them: Firefox packs a few bytes looser
 const count = async () => {
   if (weighing) return; weighing = true;
-  for (let was = -1; was !== left;) { was = left; $('weight').textContent = n(await weigh(cssFor(scraps.filter((s) => !s.gone).map((s) => s.name)).css)); }
+  for (let was = -1; was !== left;) { was = left; $('weight').textContent = ends[left] ?? n(await weigh(cssFor(scraps.filter((s) => !s.gone).map((s) => s.name)).css)); }
   weighing = false;
   const clean = left === used.size; floor.classList.toggle('clean', clean); $('sweep').hidden = clean; $('mess').hidden = left === scraps.length;
   const say = clean ? `${left} classes. That is this page's whole stylesheet.` : `${left} classes at the door`; if ($('left').textContent !== say) $('left').textContent = say;

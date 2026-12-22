@@ -29,7 +29,7 @@ one site, one skill.
 ```sh
 npm install
 npm test                # build, then the node tests (they run on the built output)
-npm run test:browser    # Playwright checks on index.html (npm i -D playwright && npx playwright install chromium)
+npm run test:browser    # Playwright checks on index.html (npm i -D playwright && npx playwright install chromium); BROWSER=firefox or webkit runs them there
 npm run size            # the three numbers
 npx sscss page.html --write   # use the generator on any page
 ```
