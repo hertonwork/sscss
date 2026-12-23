@@ -1,230 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#1a7a37">
-  <title>sscss — super small css</title>
-  <meta name="description" content="sscss: a vocabulary of 1–3 letter CSS utilities and a generator that ships only what the page uses. 300 B core, 0 B per unused class, dark mode included. Reads the same backwards.">
-  <link rel="canonical" href="https://sscss.herton.work/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="sscss — super small css">
-  <meta property="og:description" content="1–3 letter utility classes and a generator that ships only what the page uses. 300 B core, about 1 KB for a whole page, dark mode included.">
-  <meta property="og:url" content="https://sscss.herton.work/">
-  <meta property="og:image" content="https://sscss.herton.work/docs/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"sscss","alternateName":"super small css","description":"A vocabulary of 1–3 letter CSS utilities and a generator that ships only the rules a page uses.","codeRepository":"https://github.com/hertonwork/sscss","url":"https://sscss.herton.work/","programmingLanguage":"CSS","runtimePlatform":"Node.js","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Herton","url":"https://github.com/hertonwork"}}</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a7a37'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-weight='700' font-size='30' text-anchor='middle' fill='%23fff'%3Es%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="{{wallLight}}" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="{{wallDark}}" media="(prefers-color-scheme:dark)">
+<title>sscss: sweep out the CSS you don't use</title>
+<meta name="description" content="sscss is a set of very short CSS classes and a command that puts only the rules a page uses into the page. Dark mode included. This page needs {{pageBytes}} bytes of it.">
+<link rel="canonical" href="https://sscss.herton.work/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="sscss: sweep out the CSS you don't use">
+<meta property="og:description" content="Very short CSS classes, and a command that puts only the rules a page uses into the page.">
+<meta property="og:url" content="https://sscss.herton.work/">
+<meta property="og:image" content="https://sscss.herton.work/docs/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"sscss","alternateName":"super small css","description":"A set of very short CSS classes and a command that puts only the rules a page uses into the page.","codeRepository":"https://github.com/hertonwork/sscss","url":"https://sscss.herton.work/","programmingLanguage":"CSS","runtimePlatform":"Node.js","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Herton Fontineli","url":"https://herton.work/"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5a5e'/%3E%3Cpath fill='%23b98112' d='M29 5h6v24h-6z'/%3E%3Cpath fill='%23fff0bd' d='M25 32h14l11 26H14z'/%3E%3Cpath fill='none' stroke='%23b5301b' stroke-width='3' d='M22 39h20M19 46h26'/%3E%3C/svg%3E">
+<!-- One file, nothing else to fetch. The first style tag is sscss's: the rules this page uses and no others. Further down
+     the page it is moved to where you can see it, and edit it. The ro- classes are rotor. The first block of plain CSS is
+     what the pages of minim, sscss, rotor and solos share (docs/house.mjs), the second is this page's own. -->
+<!--sscss-->
+<style>
+{{house}}
+</style>
+<style>
+h1{line-height:1}
+.note{padding-bottom:1.1rem;max-width:none}
+/* the floor: broken red tiles, and all of sscss dropped on it */
+.floor{position:relative;border-top:14px solid #fbf0d0;box-shadow:inset 0 5px 0 #0004;background:linear-gradient(var(--night,#0000),var(--night,#0000)),{{tiles}} 50% 14px;color:#0c2b2e;touch-action:pan-y;cursor:none;overflow:clip;overflow-clip-margin:0px}
+.scraps{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:clamp(5px,.95vw,13px) clamp(3px,.9vw,14px);padding:30px clamp(8px,2vw,30px) clamp(196px,17vw,216px);min-height:440px;font:600 clamp(.72rem,1.2vw,1.02rem)/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;user-select:none}
+.scraps li{padding:.52em .6em;border-radius:2px;box-shadow:2px 3px 0 #0006;height:fit-content}
 
-  <!-- Everything this page needs is in this file: sscss's CSS generated for it (data-sscss), the full vocabulary for the
-       playground (data-sscss-full), the page's own few rules, and minim for the live bits. One request. -->
-  <!--sscss-full-->
-  <style>
-    /* the page's own rules: what the vocabulary doesn't cover */
-    h1 { font-size: clamp(2.6rem, 6.6vw, 5.4rem); letter-spacing: -.035em; line-height: .95; margin: 0; text-wrap: balance; }
-    h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.025em; line-height: 1.02; margin: 0; text-wrap: balance; }
-    .kb { font-size: clamp(3rem, 5.5vw, 4.4rem); letter-spacing: -.04em; line-height: 1; }
-    .bar { height: .8rem; border-radius: 4px; width: calc(var(--w) * 1%); transform-origin: left; animation: ss-grow .9s cubic-bezier(.2, .8, .2, 1) both; }
-    .bars li:nth-child(2) .bar { animation-delay: .08s } .bars li:nth-child(3) .bar { animation-delay: .16s } .bars li:nth-child(4) .bar { animation-delay: .24s }
-    @keyframes ss-grow { from { transform: scaleX(0) } }
-    .bars li { display: grid; grid-template-columns: 6.5rem 1fr auto; gap: .6rem; align-items: center; }
-    input, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--sf2); border-radius: var(--r); padding: .55rem .75rem; width: 100%; }
-    input:focus, textarea:focus { border-color: var(--acc); outline: none; }
-    :focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
-    button { font: inherit; font-weight: 600; cursor: pointer; }
-    pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
-    .box { min-height: 7rem; }
-    table { border-collapse: collapse; width: 100%; } td, th { text-align: left; padding: .35rem .6rem; vertical-align: top; } th { font-weight: 600; }
-    tr + tr td { border-top: 1px solid var(--sf2); }
-    #sheet td:first-child { white-space: nowrap; width: 9rem; }
-    #sheet .grp:not(:has(tr:not([hidden]))) { display: none; }
-    .side pre { min-height: 100%; }
-    /* the hero's flow field: a WebGL canvas (docs/flow.js, inlined); nothing shows until it is ready */
-    .flow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.6s; }
-    .flow.on { opacity: 1; }
-  </style>
-
-  <script type="application/json" data-state="app" data-root="root">
-    { "cls": "p6 r2 ba cw t4 b ctr an-fx", "label": "Hello from sscss", "spin": false, "level": 60 }
-  </script>
+:where(.scraps li){background:#fffaf0}:where(.scraps li:nth-child(7n+2)){background:#fff}:where(.scraps li:nth-child(7n+5)){background:#fdeecb}
+{{thrown}}
+.scraps .stuck{background:#f2b430;animation:stuck .28s}@keyframes stuck{30%{transform:rotate(9deg) scale(1.16)}70%{transform:rotate(-7deg)}}
+.scraps .gone{visibility:hidden}.scraps .home{transition:translate .6s cubic-bezier(.3,1.3,.5,1),rotate .6s}
+.kitchen{--wall2:#0006;position:relative}
+.broom{position:absolute;left:0;top:0;width:clamp(96px,12vw,156px);pointer-events:none;z-index:2;transform-origin:50% 97%;will-change:transform}.broom.lean{left:59.2%;top:196px;transform:translate(-50%,-97%) rotate(-4deg)}.broom>svg{display:block;width:100%;overflow:visible}
+.mat{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:1;width:min(720px,100% - 28px);padding:18px clamp(16px,3vw,34px);display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;justify-content:space-between;cursor:default;
+background:repeating-linear-gradient(90deg,#0001 0 2px,#0000 2px 5px),#c98a2e;color:#2a1a10;border-radius:5px;box-shadow:0 0 0 5px #a86c1b,0 10px 0 5px #0005}
+.mat b{display:block;font-size:clamp(2.7rem,6.4vw,4.7rem);font-weight:800;letter-spacing:-.05em;line-height:.95}.mat small{font-size:.5em;letter-spacing:-.02em}
+.mat .get{background:#2a1a10;color:#fff6dc}
+.floor.clean::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#0000 42%,#fff5 49%,#fff9 50%,#fff5 51%,#0000 58%) no-repeat 160% 0/60% 100%;animation:shine 1.1s .1s ease-in}@keyframes shine{from{background-position:-160% 0}}
+/* the clean sheet, on the line */
+.yard{background:var(--yard);color:var(--yardi);overflow:clip}
+.line{position:relative;padding-top:58px}.line>svg{position:absolute;left:50%;top:0;width:100vw;height:60px;margin-left:-50vw;max-width:none}
+.pin{position:absolute;top:26px;width:16px;height:52px;border-radius:5px 5px 2px 2px;background:linear-gradient(#0000 40%,#7d8a8c 40% 50%,#0000 50%),linear-gradient(90deg,#a8652f 42%,#623515 42% 58%,#a8652f 58%);z-index:1;box-shadow:3px 3px 0 #0003}
+.linen{background:linear-gradient(90deg,#0000 3%,#0c2b2e14 6%,#0000 11% 30%,#0c2b2e0f 34%,#0000 40% 57%,#0c2b2e14 61%,#0000 66% 84%,#0c2b2e12 88%,#0000 95%),#fff;color:#0c2b2e;color-scheme:light;padding:clamp(34px,4vw,54px) clamp(18px,4vw,56px) clamp(56px,6vw,84px);
+mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H300V12C250-2 200 26 150 14S50 28 0 12z'/%3E%3C/svg%3E") 0 100%/300px 28px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 27px) no-repeat}
+.drop{filter:drop-shadow(10px 14px 0 var(--yard2))}
+.linen style{display:block;columns:22rem 3;column-gap:2.6rem;font:.84rem/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;outline-offset:14px;cursor:text;min-height:8rem}
+::highlight(names){color:#8b2110}
+/* try it */
+.bench{grid-template-areas:"in" "out" "css"}.pane{display:flex;flex-direction:column;gap:.6rem;min-width:0}.pane>div:first-child{display:flex;flex-wrap:wrap;gap:.2rem 1rem;justify-content:space-between;align-items:baseline;min-height:1.6rem}
+.bench textarea,.bench pre{font:.86rem/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.bench textarea{display:block;width:100%;flex:1;min-height:21rem;padding:1.1rem 1.2rem;color:#fbf0d0;background:#0a2023;border:2px solid var(--sf2);border-radius:12px;resize:vertical;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.bench iframe{display:block;width:100%;flex:1;min-height:21rem;border:2px solid var(--sf2);border-radius:12px;background:var(--bg)}
+.bench pre{background:var(--sf);border-radius:12px;padding:1.1rem 1.2rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:19rem;overflow:auto}
+.chip{min-height:44px;padding:0 1rem;border-radius:999px;background:var(--sf);font-weight:600}.chip:hover{background:var(--sf2)}
+@media(min-width:1024px){.bench{grid-template-columns:1fr 1fr;grid-template-areas:"in out" "css css"}}
+/* the cupboard */
+.cup{content-visibility:auto;contain-intrinsic-block-size:auto 1375px;--w1:#a8652f;--w2:#8a4f24;--w3:#623515;border:solid var(--w2);border-width:22px 16px 26px;border-radius:6px 6px 0 0;background:#0a3f42;color:#fbf0d0;box-shadow:0 -8px 0 var(--w1),0 -8px 0 8px var(--w3),14px 14px 0 8px var(--sf2);position:relative}
+.cup section{padding:clamp(18px,2.4vw,30px) clamp(14px,2.4vw,30px);display:grid;gap:.8rem 2rem}.cup section+section{border-top:14px solid var(--w2);box-shadow:inset 0 4px 0 var(--w3)}
+.cup h3{font-size:1.35rem}.cup ul{columns:17.5rem;column-gap:1.6rem}.cup li{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.7rem;align-items:baseline;padding:.24rem 0;break-inside:avoid;font-size:.93rem;line-height:1.35}
+.cup code{justify-self:start;background:#fbf0d0;color:#0c2b2e;font-weight:700;font-size:.88rem;padding:.12rem .5rem;border-radius:4px}
+.cup section:not(:has(li:not([hidden]))){display:none}.cup:not(:has(li:not([hidden])))::before{content:"Nothing by that name in here. It goes in your own style tag.";display:block;padding:2.4rem 1.6rem;font-weight:600}
+@media(min-width:768px){.cup section{grid-template-columns:7rem minmax(0,1fr)}}
+.find{width:100%;height:52px;padding:0 1.1rem;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:10px}
+/* the same card, twice */
+.twice pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(.74rem,.95vw,.86rem);line-height:1.65;background:#0a2023;color:#cfe0da;border-radius:12px;padding:clamp(16px,2vw,26px);flex:1}.twice pre b{color:#f2b430;font-weight:600}
+.twice .bar{display:block;height:16px;background:#fbf0d0}.twice .ours .bar{background:#f2b430}
+.agent{background:var(--field);color:#fff;border-radius:18px;padding:clamp(20px,3vw,40px);box-shadow:14px 16px 0 var(--sf2)}.agent pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(.84rem,1.1vw,.98rem);line-height:1.65}.agent .get{background:#f2b430;color:#0c2b2e}
+.run{padding:1rem 0;border-top:2px solid var(--sf2)}.run code{font-weight:700;overflow-wrap:anywhere}
+:root{--yard:#f2b430;--yard2:#c98a12;--yardi:#0c2b2e}
+@media(prefers-color-scheme:dark){:root{--yard:#3b2b0b;--yard2:#241a06;--yardi:#fbf0d0}.floor{--night:#07181cb8;border-color:#b7a878}.scraps li{filter:brightness(.86)}.linen{filter:brightness(.92)}}
+@media(min-width:1024px){.half{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+@media(max-width:699px){.cup{contain-intrinsic-block-size:auto 3160px}.broom.lean{left:80%;top:30%;transform:translate(-50%,-97%) rotate(9deg)}}
+</style>
 </head>
 <body>
+{{symbols}}
+{{rail}}
+<main>
 
-<header class="w5 mx px6 py4 f ac g6">
-  <strong class="t4 tt x">sscss</strong>
-  <nav class="f ac g4 t1 md" aria-label="Site">
-    <a href="https://github.com/hertonwork/sscss" class="nu ci h-cm">GitHub</a>
-    <a href="https://www.npmjs.com/package/@labs_kai/sscss" class="nu ci h-cm">npm</a>
-    <a href="https://minim.herton.work/" class="nu ci h-cm">minim</a>
-    <a href="https://solos.herton.work/" class="nu ci h-cm hd m-ib">solos</a>
-    <a href="#use" class="r ba cw px4 py2 nu nw an-fx">Use it</a>
-  </nav>
-</header>
+<section class="wall" id="top">
+<div class="wrap mx gr g6 head pt7 pb6">
+<h1 class="ro-words"><span>Sweep</span> <span>out</span> <span>the</span> <span>CSS</span> <span>you</span> <span>don't</span> <span>use.</span></h1>
+<div class="sy5"><p class="lead">sscss is a set of very short CSS classes. Write your page with them, run one command, and it puts in the rules that page uses. Only those. This page uses {{usedN}}, and they weigh {{pageBytes}} bytes.</p>
+{{install}}
+<p><a href="#try" class="sb">Or try it further down, with nothing to install.</a></p></div>
+</div>
+<p class="wrap mx note">All of sscss is on this floor. Take the broom. What this page uses is stuck to the tiles.</p>
+</section>
+<div class="kitchen">
+<div class="floor" id="floor">
+<ul class="scraps" id="scraps" aria-hidden="true">{{scraps}}</ul>
+<div class="mat"><div><b><span id="weight" data-clean="{{pageBytes}}">{{floorBytes}}</span> <small>bytes</small></b><span id="left" role="status">{{baseN}} classes at the door</span></div>
+<div class="f fw g2"><button type="button" class="get r an-fx" id="sweep">Sweep it for me</button><button type="button" class="get r an-fx" id="mess" hidden>Mess it up again</button></div></div>
+</div>
+<div class="broom lean" id="hand" aria-hidden="true">{{broom}}</div>
+</div>
 
-<main id="root">
+<section class="sec yard" id="sheet">
+<div class="wrap mx gr g7">
+<div class="gr g6 head"><h2 class="ro-show">A clean sheet.</h2>
+<div class="sy4"><p class="lead">This is the stylesheet, all of it. It is not a copy: it is the style tag this page is wearing right now, hung out where you can see it. Click on it, change a rule, and look around. If you break something, there is a button.</p>
+<button type="button" class="get r an-fx" id="undo">Put it back</button></div></div>
+<div class="line"><svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="var(--yardi)" stroke-width="3" vector-effect="non-scaling-stroke" d="M0 14Q500 60 1000 14"/></svg><i class="pin" style="left:5%"></i><i class="pin" style="left:50%;top:32px"></i><i class="pin" style="right:5%"></i>
+<div class="drop"><div class="linen" id="linen" role="group" aria-label="The stylesheet of this page. You can edit it."></div></div></div>
+</div>
+</section>
 
-  <section class="rel oh">
-    <canvas class="flow" aria-hidden="true"></canvas>
-    <div class="w5 mx px6 py10 gr g8 m-c2 ac rel">
-      <div>
-        <h1>Super small CSS.</h1>
-        <p class="mt6 t3 cm w6">A vocabulary of one-to-three-letter utilities and a generator that ships only the rules your page uses. 300 bytes of core, 0 bytes per class you don't use, dark mode included. <b class="ci">sscss</b> reads the same backwards.</p>
-        <p class="mt7 f fw g3"><a href="#use" class="r ba cw px5 py3 nu sb an-fx">Get started</a><a href="#try" class="r bs ci px5 py3 nu sb an-fx h-bs2">Try the playground</a></p>
-      </div>
-      <div class="r2 bs p6">
-        <p class="t1 sb cm m0">Minified + gzipped</p>
-        <p class="kb b ca mt2 mb1">300 B</p>
-        <p class="t1 cm m0 mb4">core: reset, tokens, dark mode — the only CSS every page carries</p>
-        <ol class="bars p0 m0 t1" style="list-style:none" aria-label="CSS frameworks by gzipped size">
-          <li class="ca b"><span class="rt">sscss core</span><i class="bar ba" style="--w: 2.3" aria-hidden="true"></i><b class="tn">300 B</b></li>
-          <li class="cm"><span class="rt">lit</span><i class="bar bs2" style="--w: 3.1" aria-hidden="true"></i><b class="tn">406 B</b></li>
-          <li class="cm"><span class="rt">this page*</span><i class="bar bs2" style="--w: __PAGE_W__" aria-hidden="true"></i><b class="tn">__PAGE_GZ__ B</b></li>
-          <li class="cm"><span class="rt">Tailwind v4*</span><i class="bar bs2" style="--w: __TW_W__" aria-hidden="true"></i><b class="tn">__TW_GZ__ B</b></li>
-          <li class="cm"><span class="rt">tachyons</span><i class="bar bs2" style="--w: 100" aria-hidden="true"></i><b class="tn">13,110 B</b></li>
-        </ol>
-        <p class="t0 cm mt3 m0">*the CSS generated for this page's __PAGE_N__ utilities, and the same page translated class-for-class to Tailwind v4 (generated for the page only, <code>dark:</code> variants to match). Same minifier, same gzip, for everyone.</p>
-      </div>
-    </div>
-  </section>
+<section class="sec" id="try">
+<div class="wrap mx gr g6">
+<div class="gr g6 head"><h2 class="ro-show">Bring your own mess.</h2>
+<p class="lead">Write or paste some HTML. sscss reads the classes, writes the rules and shows you the page with that CSS and nothing else. It all happens here in your browser.</p></div>
+<div class="f fw g2" id="picks" role="group" aria-label="Examples"></div>
+<div class="gr g6 bench">
+<div class="pane" style="grid-area:in"><div><label for="yours" class="b">Your HTML</label></div><textarea id="yours" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></div>
+<div class="pane" style="grid-area:out"><div><b>Your page</b></div><iframe id="view" title="Your page, with only the CSS that sscss wrote for it" sandbox></iframe></div>
+<div class="pane" style="grid-area:css"><div><b>Your stylesheet</b><span id="how" class="small" role="status"></span></div><pre id="css" tabindex="0" role="region" aria-label="The CSS for your HTML"></pre>
+<p><button type="button" class="get r an-fx" data-copy data-from="#css"><span class="ro-swap"><span>Copy the CSS</span><span>Copied</span></span></button></p></div>
+</div>
+</div>
+</section>
 
-  <section class="bs py10" id="try">
-    <div class="w5 mx px6">
-      <h2>Type classes. Watch the box.</h2>
-      <p class="mt4 cm w6">This playground runs on <a href="https://minim.herton.work/" class="ci">minim</a>: the input writes <code>cls</code> into a JSON state tag and the box's <code>class</code> attribute follows it with <code>data-bind="class:cls"</code>. The whole vocabulary is on this page so anything you type works.</p>
-      <div class="gr g6 m-c2 mt8 ae">
-        <div>
-          <label class="bk sb mb2" for="cls">Classes</label>
-          <input id="cls" data-model="cls" spellcheck="false" autocomplete="off">
-          <label class="bk sb mt4 mb2" for="label">Text</label>
-          <input id="label" data-model="label">
-          <p class="f fw g2 mt4">
-            <button type="button" commandfor="root" command="--set" data-key="cls" value="p6 r2 ba cw t4 b ctr an-fx" class="r bs2 ci px3 py2 an-fx">button</button>
-            <button type="button" commandfor="root" command="--set" data-key="cls" value="p5 r2 bd bg ci t2 sy2" class="r bs2 ci px3 py2 an-fx">card</button>
-            <button type="button" commandfor="root" command="--set" data-key="cls" value="p3 rp bs2 ci t1 sb ib" class="r bs2 ci px3 py2 an-fx">pill</button>
-            <button type="button" commandfor="root" command="--set" data-key="cls" value="p6 r2 bs ci t6 b tt ctr an-spin" class="r bs2 ci px3 py2 an-fx">spin</button>
-            <button type="button" commandfor="root" command="--set" data-key="cls" value="p4 r0 bd2 ca t3 mono" class="r bs2 ci px3 py2 an-fx">mono</button>
-          </p>
-        </div>
-        <div>
-          <p class="t1 sb cm mb2 m0">Result</p>
-          <div class="box bg r2 p4 f ac jc" data-bind="--pct:level">
-            <div data-bind="class:cls" data-watch="label" class="p6 r2 ba cw t4 b ctr an-fx">Hello from sscss</div>
-          </div>
-          <p class="t1 cm mt3 m0">That is <code>&lt;div class=&quot;<span data-watch="cls">p6 r2 ba cw t4 b ctr an-fx</span>&quot;&gt;</code> and nothing else.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="sec bs" id="cupboard">
+<div class="wrap mx gr g8">
+<div class="gr g6 head"><h2 class="ro-show">Open the cupboard.</h2>
+<div class="sy4"><p class="lead">All {{N}} classes. The number at the end of a name is a step on a scale from 0 to 10, so <code>p4</code> is 1rem of padding and <code>p6</code> is 2rem. Put <code>h-</code> in front for hover, <code>m-</code> for tablets and up, <code>l-</code> for desktops.</p>
+<label class="bk"><span class="sr">Find a class</span><input class="find" id="q" placeholder="Find one: flex, padding, bold" autocomplete="off" spellcheck="false"></label></div></div>
+<div class="cup" id="cup">
+{{cupboard}}
+</div>
+</div>
+</section>
 
-  <section class="w5 mx px6 py10">
-    <h2>How it works.</h2>
-    <div class="gr g8 m-c3 mt8">
-      <div class="sy3">
-        <p class="t4 sb m0">1. Write short classes</p>
-        <p class="cm">Layout <code>f ac jb gr c3</code>, spacing <code>p4 mt6 g3</code> on a 0–10 scale, type <code>t0–t9 b sb tt</code>, color roles <code>ci cm bs ba</code>, shape <code>r rp bd</code>. Variants: <code>h-</code> hover, <code>m-</code> ≥768px, <code>l-</code> ≥1024px.</p>
-      </div>
-      <div class="sy3">
-        <p class="t4 sb m0">2. Generate only what you use</p>
-        <pre class="r bs p4 t1"><code>npx @labs_kai/sscss page.html --write</code></pre>
-        <p class="cm">One command reads the page, writes the rules it needs into <code>&lt;style data-sscss&gt;</code> in <code>&lt;head&gt;</code>, and tells you about any class it doesn't know. No build step, no stylesheet request, nothing to purge.</p>
-      </div>
-      <div class="sy3">
-        <p class="t4 sb m0">3. Add your own</p>
-        <p class="cm">Anything the vocabulary doesn't cover goes in the page's own <code>&lt;style&gt;</code>; the generator leaves it alone. Tokens live in <code>:root</code> — change six variables and the whole page, dark mode included, follows.</p>
-      </div>
-    </div>
-  </section>
+<section class="sec field twice" id="twice">
+<div class="wrap mx gr g7">
+<div class="gr g6 head"><h2 class="ro-show">Same card, less dust.</h2>
+<p class="lead">The card with the broom, written twice. Each version got a stylesheet made for this card alone, with its reset, and both were weighed after gzip.</p></div>
+<div class="gr g6 l-c2">
+{{twice}}
+</div>
+<p class="small">{{weighed}}</p>
+</div>
+</section>
 
-  <section class="w5 mx px6 py10" id="vs">
-    <h2>Same component, both ways.</h2>
-    <p class="mt4 cm w6">The hero card of this page, written in Tailwind classes and in sscss. Same rendering, same dark mode. The class attributes are __TW_CLS__ bytes and __SS_CLS__ bytes — and the HTML is only the half of it: the CSS generated for this whole page is __TW_GZ__ B gzipped in Tailwind v4, __PAGE_GZ__ B in sscss.</p>
-    <div class="gr g6 m-c2 mt8 side">
-      <div>
-        <p class="t1 sb cm mb2 m0">Tailwind v4 · __TW_B__ B of markup</p>
-        <pre class="r bs p4 t0"><code>__TW_HTML__</code></pre>
-      </div>
-      <div>
-        <p class="t1 sb ca mb2 m0">sscss · __SS_B__ B of markup</p>
-        <pre class="r bs p4 t0"><code>__SS_HTML__</code></pre>
-      </div>
-    </div>
-  </section>
-
-  <section class="bs py10" id="motion">
-    <div class="w5 mx px6 gr g8 m-c2 ac">
-      <div>
-        <h2>Motion, the basic package.</h2>
-        <p class="mt4 cm w6">Eight utilities, transform and opacity only, all off under <code>prefers-reduced-motion</code>: <code>an-in</code> for inserted elements, <code>an-rise</code> scroll entrance, <code>an-spin</code>, <code>an-grow</code> for meters, <code>an-fx</code> button feedback, <code>an-tone</code> for theme changes, <code>an-vt</code> to tune view transitions — and <code>an-sea</code>, a CSS ocean for a hero, cut from one tiny SVG tile and colored by the tokens. They exist because a minim page needed exactly these.</p>
-        <p class="f fw g2 mt6">
-          <button type="button" commandfor="root" command="--toggle" value="spin" class="r bs2 ci px4 py2 an-fx">toggle spin</button>
-          <button type="button" commandfor="root" command="--inc" value="level" data-step="20" class="r bs2 ci px4 py2 an-fx">level +20</button>
-          <button type="button" commandfor="root" command="--inc" value="level" data-step="-20" class="r bs2 ci px4 py2 an-fx">level −20</button>
-        </p>
-      </div>
-      <div class="r2 bg p6">
-        <p class="t7 b tt ca m0 ib" data-class="an-spin:spin">sscss</p>
-        <p class="t1 cm mt4 mb2 m0">level <b data-watch="level">60</b>%</p>
-        <div class="bs2 rp oh" style="height:1.2rem" data-bind="--pct:level" role="progressbar" aria-label="Level" aria-valuemin="0" aria-valuemax="100"><b class="bk hf ba rp an-grow"></b></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="w5 mx px6 py10" id="sheet">
-    <div class="gr g6 m-c2 ae">
-      <div>
-        <h2>The whole vocabulary.</h2>
-        <p class="mt4 cm w6">__N__ utilities, one line each. Scales are written once: <code>p4</code> is padding 1rem, <code>mt6</code> margin-top 2rem, <code>t3</code> 1.125rem. Prefix any of them with <code>h-</code>, <code>m-</code> or <code>l-</code>.</p>
-      </div>
-      <div>
-        <label class="bk sb mb2" for="q">Filter</label>
-        <input id="q" placeholder="flex, padding, rp, dark…" autocomplete="off" spellcheck="false">
-      </div>
-    </div>
-    <div class="gr g6 m-c2 l-c3 mt8">
-__CHEATSHEET__
-    </div>
-    <p id="none" class="cm mt4">Nothing matches — it probably belongs in the page's own <code>&lt;style&gt;</code>.</p>
-  </section>
-
-  <section class="w5 mx px6 py10" id="use">
-    <h2>Use it.</h2>
-    <div class="gr g8 m-c2 mt8">
-      <div class="sy4">
-        <p class="t4 sb m0">Generate (recommended)</p>
-        <pre class="r bs p4 t1"><code>npm i -D @labs_kai/sscss
-npx sscss page.html --write     # inline only what the page uses
-npx sscss page.html --check     # exit 1 on unknown classes
-npx sscss --list                # the cheat sheet</code></pre>
-        <p class="cm">Pair it with <a href="https://minim.herton.work/" class="ci">minim</a> for state and events: minim lite and the sscss core are 1.6 KB together, inlined, and the page makes one request.</p>
-      </div>
-      <div class="sy4">
-        <p class="t4 sb m0">Or just load it</p>
-        <pre class="r bs p4 t1"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@labs_kai/sscss@1/dist/sscss.base.css"&gt;</code></pre>
-        <p class="cm">Every utility, 2.1 KB gzipped (3.6 KB with the responsive variants, <code>sscss.css</code>); <code>sscss.core.css</code> is the 300 B reset + tokens on its own. Still smaller than this one page in Tailwind.</p>
-      </div>
-    </div>
-    <p class="mt8 cm">Agents: the repository ships a skill — <code>npx skills add hertonwork/sscss</code> — with the vocabulary, the rules, and the checks.</p>
-  </section>
-
+<section class="sec" id="use">
+<div class="wrap mx gr g8 half">
+<div class="sy5"><h2 class="ro-show">Hand someone the broom.</h2>
+<ul class="mt6">
+<li class="run"><code>npx @labs_kai/sscss page.html --write</code><p class="small cm mt2">Reads the page and puts its rules in the head. Run it again after every change: it replaces its own style tag and touches nothing else.</p></li>
+<li class="run"><code>npx @labs_kai/sscss page.html --check</code><p class="small cm mt2">Fails when a class has no rule anywhere, so a typo stops at your tests.</p></li>
+<li class="run"><code>npx skills add hertonwork/sscss</code><p class="small cm mt2">Teaches your coding agent the classes, the scale and the command.</p></li>
+</ul>
+<p class="small cm">In a hurry? <a href="https://cdn.jsdelivr.net/npm/@labs_kai/sscss@1/dist/sscss.base.css">Link the whole cupboard</a> instead. It is {{baseBytes}} bytes.</p></div>
+<div class="agent"><pre id="prompt">{{prompt}}</pre><button type="button" class="get r mt5 an-fx" data-copy data-from="#prompt"><span class="ro-swap"><span>Copy the prompt</span><span>Copied</span></span></button></div>
+</div>
+</section>
 </main>
-
-<footer class="w5 mx px6 py8 t1 cm">
-  <p class="m0">MIT. sscss is a palindrome. Made in Florida by <a href="https://github.com/hertonwork" class="cm">Herton</a>. <a href="https://github.com/hertonwork/sscss/blob/main/index.html" class="cm">Source of this page</a>.</p>
-</footer>
-
-<!-- minim, inlined at the end of <body>: binds before first paint. -->
-<script><!--minim--></script>
-<!-- The hero's flow field (docs/flow.js, inlined and minified): starts after load, when the browser is idle. -->
-<script><!--flow--></script>
-<!-- The cheat-sheet filter: three lines, the page's only script of its own. Groups with no visible row hide via :has(). -->
-<script>
-  const q = document.getElementById('q'), rows = [...document.querySelectorAll('#sheet tr[data-k]')];
-  q.oninput = () => { const v = q.value.trim().toLowerCase(); for (const r of rows) r.hidden = !!v && !r.dataset.k.includes(v); document.getElementById("none").hidden = !v || rows.some((r) => !r.hidden); };
-  document.getElementById("none").hidden = true;
-</script>
+{{foot}}
+<script>{{page}}</script>
 </body>
 </html>

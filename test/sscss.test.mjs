@@ -9,6 +9,8 @@ import { promisify } from 'node:util';
 import { gzipSync } from 'node:zlib';
 import { core, cssFor, fullCss, note, ruleFor, vocab, groups, variants, scale, type, widths, classesIn, hiddenWins } from '../src/vocab.mjs';
 import { motion, reduced } from '../src/motion.mjs';
+import { undoc } from '../docs/build-page.mjs';
+import { palette, ratio } from '../docs/house.mjs';
 
 const run = promisify(execFile);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -117,13 +119,39 @@ test('cli: generates, --write inlines idempotently, page-own classes are not unk
   assert.match(list.stdout, /^\nLayout\n  f {7}flex row/);
 });
 
-test('site: one file, no requests, built from the template with minim and the full vocabulary', async () => {
+test('site: one file, nothing to fetch, and the style tag is exactly what the command writes', async () => {
   const html = await readFile(path.join(root, 'index.html'), 'utf8');
-  assert.doesNotMatch(html, /<script[^>]+src=|<link[^>]+stylesheet/);
-  assert.doesNotMatch(html, /<!--minim-->|<!--sscss-full-->|__PAGE_/);
-  assert.match(html, /<style data-sscss>/); assert.match(html, /<style data-sscss-full>/);
-  assert.match(html, /globalThis\.minim|minim=/);
-  assert.ok(gz(html) < 16_000, `index.html ${gz(html)} B gz`);
+  assert.doesNotMatch(html, /<script[^>]+src=|<link[^>]+stylesheet|@import|@font-face|url\(["']?https?:/);
+  assert.doesNotMatch(html, /\{\{\w+\}\}|@@\w+@@/, 'every slot is filled');
+  assert.equal(html.match(/<style data-sscss>([\s\S]*?)<\/style>/)[1], cssFor([...classesIn(html)]).css);
+  assert.ok(gz(html) < 22_000, `index.html ${gz(html)} B gz`);
+});
+
+test('site: the numbers are the numbers of this build', async () => {
+  const html = await readFile(path.join(root, 'index.html'), 'utf8'), used = [...classesIn(html)].filter((c) => ruleFor(c));
+  const words = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const has = (s) => assert.ok(words.includes(s), s), n = (x) => x.toLocaleString('en-US');
+  has(`This page uses ${used.length}, and they weigh ${n(gz(cssFor(used).css))} bytes.`); has(`All ${Object.keys(vocab).length} classes.`);
+  // on the floor: everything in "every utility", and the breakpoint classes this page uses
+  const floor = html.match(/<ul class="scraps"[^>]*>([\s\S]*?)<\/ul>/)[1].match(/(?<=<li>)[^<]+/g);
+  assert.deepEqual([...floor].sort(), [...Object.keys(vocab).filter((c) => !vocab[c].generateOnly), ...used.filter((c) => !vocab[c])].sort());
+  has(`${n(gz(cssFor(floor).css))} bytes ${floor.length} classes at the door`);
+  // the same card, twice
+  const [tw, ss, weights] = await Promise.all(['docs/card.tailwind.html', 'docs/card.sscss.html', 'docs/weights.json'].map((f) => readFile(path.join(root, f), 'utf8')));
+  const { tailwind } = JSON.parse(weights); has(`Tailwind ${tailwind.version}`); has(`${n(tailwind.bytes)} bytes`); has(`${tw.trim().length} bytes`); has(`${ss.trim().length} bytes`);
+  const card = cssFor([...classesIn(ss)]); assert.deepEqual(card.unknown, []); has(`${n(gz(card.css))} bytes`);
+});
+
+test('site: the generator inside the page is the real one without its descriptions', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'sscss-page-'));
+  for (const f of ['vocab.mjs', 'motion.mjs']) await writeFile(path.join(dir, f), undoc(await readFile(path.join(root, 'src', f), 'utf8')));
+  const lean = await import(path.join(dir, 'vocab.mjs')), names = Object.keys(vocab).flatMap((c) => [c, 'h-' + c, 'm-' + c, 'l-' + c]);
+  assert.deepEqual(Object.keys(lean.vocab), Object.keys(vocab)); assert.equal(lean.cssFor(names).css, cssFor(names).css);
+});
+
+test('site: text can be read by day and by night', () => {
+  for (const [when, c] of Object.entries(palette('sscss')))
+    for (const [ink, on] of [['key', 'wall'], ['ink', 'bg'], ['ink', 'sf'], ['mut', 'bg'], ['mut', 'sf']]) assert.ok(ratio(c[ink], c[on]) >= 4.5, `${when}: ${ink} on ${on} is ${ratio(c[ink], c[on]).toFixed(2)}`);
 });
 
 test('skill: the bundled generator and cheat sheet are built from the sources and agree with them', async () => {
