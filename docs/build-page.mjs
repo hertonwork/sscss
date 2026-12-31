@@ -1,5 +1,5 @@
 // Builds index.html, the site, from docs/index.template.html. The template leaves {{slots}} open and this file fills them:
-//   the rail, the footer, the four drawings and the shared rules   docs/house.mjs, the same file in minim, sscss, rotor and solos
+//   the rail, the footer, the five drawings and the shared rules   docs/house.mjs, the same file in minim, sscss, rotor, solos and radar
 //   the CSS and the motion                                         sscss (src/vocab.mjs) and rotor (docs/rotor.mjs), only what is used
 //   the floor, the live parts                                      docs/tiles.mjs and docs/page.js, which carries the real generator
 //   the cupboard                                                   the vocabulary, one line for each family
