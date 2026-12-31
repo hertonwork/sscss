@@ -14,7 +14,7 @@ one site, one skill.
 | `docs/index.template.html` | the site. `docs/build-page.mjs` fills its `{{slots}}` and writes `index.html` | yes (never `index.html` directly) |
 | `docs/page.js` | the live parts: the floor and the broom, the style tag you can edit, the box that writes CSS for your HTML, the cupboard's search. It imports `src/vocab.mjs`, so the page runs the real generator (bundled by esbuild, without the descriptions) | yes |
 | `docs/tiles.mjs` | the floor, a *piso de caquinho*, drawn from a seed | yes |
-| `docs/house.mjs` | the rail, the footer, the four drawings and the colors. The same file in minim, sscss, rotor and solos: change it in one, copy it to the others | yes |
+| `docs/house.mjs` | the rail, the footer, the five drawings and the colors. The same file in minim, sscss, rotor, solos and radar: change it in one, copy it to the others | yes |
 | `docs/rotor.mjs` | rotor's generator, copied from `skills/rotor/scripts/rotor.mjs` in hertonwork/rotor | no |
 | `docs/card.*.html`, `docs/weights.json` | the card written twice, and what Tailwind's half weighs | yes |
 | `docs/og.png`, `scripts/og.mjs` | the picture a link to the site shows, rendered with Playwright; committed, re-run `node scripts/og.mjs` when the first screen changes | yes |
